@@ -7,16 +7,17 @@ Repositório: `elisasmenendez/ecoturing-site` (branch `main`).
 
 ## Decisões técnicas
 
-### Imagens de realidade virtual não são commitadas localmente
-**Motivo:** as imagens `.jpg`/`.png` das pastas `virtual-reality/caatinga/` e
-`virtual-reality/mata_atlantica/` são grandes. São enviadas **diretamente pelo GitHub**
-(interface web), não pelo fluxo local de git.
+### Imagens de realidade virtual são enviadas pelo GitHub, não pelo terminal
+As imagens `.jpg`/`.png` das pastas `virtual-reality/caatinga/` e
+`virtual-reality/mata_atlantica/` são grandes e enviadas **diretamente pela interface web
+do GitHub**. Ficam sincronizadas normalmente (local e remote).
 
 `virtual-reality/.gitignore` ignora `*.jpg`, `*.jpeg`, `*.png`, `*.webp` para evitar
-commits acidentais dessas imagens pelo terminal.
+commits acidentais de imagens novas pelo terminal.
 
-> **Atenção:** nunca rodar `git add virtual-reality/` nem `git add .` dentro da pasta
-> `virtual-reality/`. Sempre fazer `git add` só no arquivo específico que foi editado.
+> **Atenção:** nunca rodar `git add virtual-reality/` nem `git add .` — isso poderia
+> remover do remote imagens que existem lá mas não localmente. Sempre fazer `git add`
+> só no arquivo específico editado (ex: `git add virtual-reality/caatinga/novo.html`).
 
 ### Páginas de trilha como redirecionamentos simples
 Cada QR code de trilha aponta para uma URL do site (`/trilha/<id>/`) que redireciona
@@ -41,8 +42,8 @@ Padrão: `trilha/<id>/index.html` com `<meta http-equiv="refresh">` + `location.
 trilha/
   <id>/index.html          ← redirecionamento para o app (QR code)
 virtual-reality/
-  .gitignore               ← ignora imagens (*.jpg, *.png etc.)
-  caatinga/                ← HTMLs locais + imagens só no remote
+  .gitignore               ← protege contra commits acidentais de imagens novas
+  caatinga/                ← HTMLs e imagens (sincronizados local e remote)
   mata_atlantica/          ← idem
 publications/
 download/
@@ -55,12 +56,7 @@ privacy-policy/
 
 - [ ] Criar páginas públicas de cada trilha (atualmente todas redirecionam para a Play Store)
 - [ ] Adicionar novas trilhas em `trilha/` conforme QR codes forem gerados
-- [ ] Verificar se `virtual-reality/mata_atlantica/` também precisa de `.gitignore` próprio
-      (já coberta pelo `virtual-reality/.gitignore`)
 
 ## Problemas conhecidos
 
-- As imagens de VR estão rastreadas no remote mas não existem localmente após um clone
-  limpo (por causa do `.gitignore`). Se precisar delas localmente, baixar manualmente
-  pelo GitHub ou rodar `git checkout -- virtual-reality/` antes de adicionar o `.gitignore`
-  ao `~/.git/info/exclude` local.
+- Nenhum no momento.
