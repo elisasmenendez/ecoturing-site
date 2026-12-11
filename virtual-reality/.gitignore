@@ -1,0 +1,5 @@
+# Imagens grandes — sobe direto pelo GitHub, não commitar localmente
+*.jpg
+*.jpeg
+*.png
+*.webp
