@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ecoturing",
+      "sha256_cert_fingerprints": [
+        "EF:7E:D4:DB:31:6C:1D:23:D4:69:CB:03:40:01:3F:4C:B1:F6:3E:E5:B8:4A:EC:D7:18:81:4B:0B:D9:A2:E6:D5"
+      ]
+    }
+  }
+]

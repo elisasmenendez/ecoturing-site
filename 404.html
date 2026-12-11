@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Página não encontrada — EcoTuring</title>
+  <script>
+    // Links de trilha (QR codes): www.ecoturing.com/trilha/<slug> vai para a
+    // página pública da trilha no Vercel, mantendo o slug.
+    // O GitHub Pages não faz redirecionamento no servidor, por isso é feito aqui.
+    (function () {
+      var m = location.pathname.match(/^\/trilha\/([A-Za-z0-9-]+)\/?$/);
+      if (m) {
+        document.documentElement.style.visibility = 'hidden';
+        location.replace('https://ecoturing.vercel.app/trilha/' + m[1].toLowerCase());
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <eco-header base="/"></eco-header>
+
+  <div class="download-hero">
+    <span class="hero-tag">Erro 404</span>
+    <h1>Página não<br><em style="font-style:italic; color:var(--accent)">encontrada</em></h1>
+    <p>O endereço que você acessou não existe ou foi movido.</p>
+
+    <div class="hero-btns" style="justify-content:center">
+      <a href="/" class="btn btn-primary">Voltar ao início</a>
+      <a href="/download/" class="btn btn-outline">Baixar o App</a>
+    </div>
+  </div>
+
+  <eco-footer base="/"></eco-footer>
+
+  <script src="/components.js"></script>
+</body>
+</html>

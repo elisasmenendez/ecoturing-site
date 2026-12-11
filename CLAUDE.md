@@ -19,10 +19,20 @@ commits acidentais de imagens novas pelo terminal.
 > remover do remote imagens que existem lá mas não localmente. Sempre fazer `git add`
 > só no arquivo específico editado (ex: `git add virtual-reality/caatinga/novo.html`).
 
-### Páginas de trilha como redirecionamentos simples
-Cada QR code de trilha aponta para uma URL do site (`/trilha/<id>/`) que redireciona
-para o app na Play Store (ou para a página da trilha quando ela existir).
-Padrão: `trilha/<id>/index.html` com `<meta http-equiv="refresh">` + `location.replace()`.
+### Links de trilha (`/trilha/<slug>`) vão para o Vercel pelo 404.html
+Os QR codes apontam para `www.ecoturing.com/trilha/<slug>`. Não existe pasta `trilha/`:
+o `404.html` reconhece esse caminho e redireciona (JavaScript) para a página pública
+da trilha em `https://ecoturing.vercel.app/trilha/<slug>` (projeto `ecoturing-web`).
+Qualquer outro caminho inexistente mostra a página 404 normal.
+GitHub Pages não faz redirecionamento no servidor, então prévias de link (WhatsApp)
+só aparecem compartilhando o endereço do Vercel.
+
+### Android App Links: `.well-known/assetlinks.json`
+O app abre direto os links `https://www.ecoturing.com/trilha/...` se este arquivo
+listar o SHA-256 da chave que assinou o app instalado. Hoje só tem a chave de debug;
+falta o SHA-256 da chave de assinatura do Play (Play Console → Integridade do app →
+Assinatura do app). O `.nojekyll` é obrigatório: sem ele o GitHub Pages ignora
+pastas que começam com ponto e o arquivo não é publicado.
 
 ---
 
@@ -39,8 +49,9 @@ Padrão: `trilha/<id>/index.html` com `<meta http-equiv="refresh">` + `location.
 ## Estrutura relevante
 
 ```
-trilha/
-  <id>/index.html          ← redirecionamento para o app (QR code)
+404.html                   ← 404 normal + redirecionamento de /trilha/<slug> para o Vercel
+.well-known/assetlinks.json ← verificação dos Android App Links
+.nojekyll                  ← publica pastas com ponto (.well-known)
 virtual-reality/
   .gitignore               ← protege contra commits acidentais de imagens novas
   caatinga/                ← HTMLs e imagens (sincronizados local e remote)
@@ -54,8 +65,7 @@ privacy-policy/
 
 ## Tarefas pendentes
 
-- [ ] Criar páginas públicas de cada trilha (atualmente todas redirecionam para a Play Store)
-- [ ] Adicionar novas trilhas em `trilha/` conforme QR codes forem gerados
+- [ ] Adicionar o SHA-256 da chave de assinatura do Play em `.well-known/assetlinks.json`
 
 ## Problemas conhecidos
 
