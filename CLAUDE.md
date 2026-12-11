@@ -29,9 +29,9 @@ só aparecem compartilhando o endereço do Vercel.
 
 ### Android App Links: `.well-known/assetlinks.json`
 O app abre direto os links `https://www.ecoturing.com/trilha/...` se este arquivo
-listar o SHA-256 da chave que assinou o app instalado. Hoje só tem a chave de debug;
-falta o SHA-256 da chave de assinatura do Play (Play Console → Integridade do app →
-Assinatura do app). O `.nojekyll` é obrigatório: sem ele o GitHub Pages ignora
+listar o SHA-256 da chave que assinou o app instalado. Tem a chave de assinatura do
+Play (Play Console → Protegido com o Google Play → Assinatura de apps) e a chave de
+debug do computador de desenvolvimento. O `.nojekyll` é obrigatório: sem ele o GitHub Pages ignora
 pastas que começam com ponto e o arquivo não é publicado.
 
 ---
@@ -65,7 +65,7 @@ privacy-policy/
 
 ## Tarefas pendentes
 
-- [ ] Adicionar o SHA-256 da chave de assinatura do Play em `.well-known/assetlinks.json`
+- Nenhuma pendente registrada no momento.
 
 ## Problemas conhecidos
 
