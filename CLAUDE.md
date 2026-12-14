@@ -38,6 +38,8 @@ pastas que começam com ponto e o arquivo não é publicado.
 
 ## Convenções
 
+- **Cores e fonte:** variáveis do `:root` em `style.css`, a mesma paleta do app e do
+  sistema web. Sem degradês, um único verde (`#6FCF8E`), fonte Roboto.
 - **Commits granulares:** commitar só o que foi alterado. Nunca incluir `.DS_Store`,
   imagens de VR ou arquivos não relacionados à mudança.
 - **Mensagens de commit em português**, descritivas.

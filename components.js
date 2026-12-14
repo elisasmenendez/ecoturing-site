@@ -41,7 +41,7 @@ class EcoHeader extends HTMLElement {
         <div class="header-inner">
 
           <a href="${base}" class="site-logo">
-            <img src="${base}logo-horizontal.jpeg" alt="EcoTuring" class="logo-img">
+            <img src="${base}logo-icone.svg" alt="EcoTuring" class="logo-img">
           </a>
 
           <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
@@ -95,7 +95,7 @@ class EcoFooter extends HTMLElement {
       <footer class="site-footer">
         <div class="footer-inner">
           <div class="footer-logo">
-            <img src="${base}logo-horizontal.jpeg" alt="EcoTuring" class="footer-logo-img">
+            <img src="${base}logo-icone.svg" alt="EcoTuring" class="footer-logo-img">
           </div>
           <div class="footer-links">
             ${footerLinks}
