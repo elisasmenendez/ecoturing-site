@@ -450,6 +450,25 @@ a:hover { color: var(--text); }
   margin-bottom: 1rem;
 }
 
+/* tag + premiação na mesma linha */
+.pub-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .8rem;
+  margin-bottom: .7rem;
+}
+.pub-tags .pub-year { margin-bottom: 0; }
+
+.pub-award {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.pub-award svg { flex-shrink: 0; }
+
 .pub-link {
   display: inline-flex;
   align-items: center;
