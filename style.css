@@ -450,6 +450,9 @@ a:hover { color: var(--text); }
   margin-bottom: 1rem;
 }
 
+.pub-doi { color: var(--link); white-space: nowrap; }
+.pub-doi:hover { color: var(--text); }
+
 /* tag + premiação na mesma linha */
 .pub-tags {
   display: flex;
